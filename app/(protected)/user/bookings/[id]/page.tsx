@@ -26,9 +26,8 @@ export default function CourtDetailPage({ params }: { params: Params }) {
   
   const court = COURTS.find((c) => String(c.id) === id);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
-  
-  // NEW: State to track the booking process
-  const [status, setStatus] = useState<"idle" | "loading" | "success">("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [bookingError, setBookingError] = useState<string | null>(null);
 
   const times = [
     { time: "08:00 AM", available: true },
@@ -39,16 +38,23 @@ export default function CourtDetailPage({ params }: { params: Params }) {
     { time: "06:00 PM", available: false },
   ];
 
-  // The "Complete Reservation" Function
   const handleCompleteReservation = async () => {
     if (!selectedTime) return;
 
     setStatus("loading");
+    setBookingError(null);
 
-    // Simulate an API delay (2 seconds)
-    await new Promise((resolve) => setTimeout(resolve, 2000));
+    try {
+      // Simulate an API delay (2 seconds)
+      await new Promise((resolve) => setTimeout(resolve, 2000));
 
-    setStatus("success");
+      setStatus("success");
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error ? err.message : "Reservation failed. Please try again.";
+      setBookingError(message);
+      setStatus("error");
+    }
   };
 
   if (!court) return <div className="p-20 text-center font-bold">Court not found</div>;
@@ -196,6 +202,10 @@ export default function CourtDetailPage({ params }: { params: Params }) {
                         </>
                     )}
                 </button>
+
+                {bookingError && (
+                  <p className="text-red-500 text-xs font-semibold text-center">{bookingError}</p>
+                )}
 
                 <div className="flex items-center justify-center gap-4 text-slate-300">
                    <div className="h-[1px] flex-1 bg-slate-100" />
