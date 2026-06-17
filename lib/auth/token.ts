@@ -1,4 +1,4 @@
-const TOKEN_KEY = "auth_token";
+const TOKEN_KEY = "token";
 
 export const setToken = (token: string) => {
   localStorage.setItem(TOKEN_KEY, token);

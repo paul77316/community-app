@@ -3,21 +3,22 @@
 import { useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
 
+const PUBLIC_PATHS = ["/login", "/register"];
+
 export function useAuthGuard() {
   const router = useRouter();
   const pathname = usePathname();
 
   useEffect(() => {
     const token = localStorage.getItem("token");
+    const isPublicPath = PUBLIC_PATHS.some((p) => pathname.startsWith(p));
 
-    // 🚫 block login page if logged in
-    if (token && pathname.startsWith("/login")) {
-      router.replace("/dashboard");
+    if (token && isPublicPath) {
+      router.replace("/user/home");
       return;
     }
 
-    // 🚫 block dashboard if NOT logged in
-    if (!token && pathname.startsWith("/dashboard")) {
+    if (!token && !isPublicPath) {
       router.replace("/login");
       return;
     }

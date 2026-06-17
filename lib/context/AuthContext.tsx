@@ -39,7 +39,6 @@ export const AuthProvider = ({
 
   const refreshAuth = useCallback(async () => {
     const token = localStorage.getItem("token");
-    console.log("TOKEN FOUND:", token);
     if (!token) {
       setUser(null);
       return;

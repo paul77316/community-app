@@ -14,8 +14,8 @@ export default function Navbar() {
   const handleLogout = async () => {
         try {
           await logout(); // call Laravel (optional)
-        } catch (err) {
-          console.log("Logout API failed, forcing logout");
+        } catch {
+          // Logout API may fail; proceed with local cleanup
         }
 
         // always clear token locally
