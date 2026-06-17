@@ -13,18 +13,13 @@ export default function Navbar() {
 
   const handleLogout = async () => {
         try {
-          await logout(); // call Laravel (optional)
+          await logout();
         } catch (err) {
-          console.log("Logout API failed, forcing logout");
+          console.error("Logout API failed, forcing local logout:", err);
         }
 
-        // always clear token locally
         removeToken();
-
-        // close dropdown
         setShowProfile(false);
-
-        // redirect to login
         router.push("/login");
   };
   

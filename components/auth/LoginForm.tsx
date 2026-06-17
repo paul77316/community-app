@@ -8,6 +8,7 @@ import Button from "../ui/Button";
 import Card from "../ui/Card";
 
 import { login } from "../../lib/api/auth";
+import { getErrorMessage } from "../../lib/api";
 import { useAuthGuard } from "@/lib/hooks/useAuthGuard";
 export default function LoginForm() {
   const router = useRouter();
@@ -22,23 +23,15 @@ export default function LoginForm() {
     setLoading(true);
     setError("");
 
-    console.log("STEP 1: login started");
-
     try {
       const res = await login({ email, password });
 
-      console.log("STEP 2: login response", res);
-
       localStorage.setItem("token", res.token);
 
-      console.log("STEP 3: token saved");
-
       window.location.href = "/user/home";
-
-      console.log("STEP 4: redirect called");
-    } catch (err) {
-      console.log("LOGIN ERROR:", err);
-      setError("Login failed");
+    } catch (err: unknown) {
+      const message = getErrorMessage(err, "Login failed. Please check your credentials.");
+      setError(message);
     } finally {
       setLoading(false);
     }

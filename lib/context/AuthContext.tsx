@@ -39,7 +39,6 @@ export const AuthProvider = ({
 
   const refreshAuth = useCallback(async () => {
     const token = localStorage.getItem("token");
-    console.log("TOKEN FOUND:", token);
     if (!token) {
       setUser(null);
       return;
@@ -48,7 +47,8 @@ export const AuthProvider = ({
     try {
       const data = await me();
       setUser(data);
-    } catch {
+    } catch (error) {
+      console.error("Failed to fetch user profile:", error);
       localStorage.removeItem("token");
       setUser(null);
     }

@@ -17,7 +17,7 @@ export const logout = async () => {
 
     return res.data;
   } catch (err) {
-    console.log("Logout error:", err);
+    console.error("Logout error:", err);
     localStorage.removeItem("token");
     localStorage.removeItem("user");
 
