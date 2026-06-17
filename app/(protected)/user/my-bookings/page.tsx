@@ -6,13 +6,11 @@ import {
   Clock, 
   MapPin, 
   MoreHorizontal, 
-  CheckCircle2, 
-  Timer, 
-  XCircle,
   ChevronLeft,
-  ChevronRight,
-  Inbox
+  ChevronRight
 } from "lucide-react";
+import EmptyState from "@/components/ui/EmptyState";
+import StatusBadge from "@/components/ui/StatusBadge";
 
 const ITEMS_PER_PAGE = 3;
 
@@ -139,26 +137,9 @@ export default function MyBookingsPage() {
             </div>
           </>
         ) : (
-          <div className="py-20 text-center space-y-4">
-            <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto text-slate-300">
-              <Inbox size={32} />
-            </div>
-            <p className="text-slate-400 font-medium tracking-tight">No {activeFilter.toLowerCase()} bookings found.</p>
-          </div>
+          <EmptyState message={`No ${activeFilter.toLowerCase()} bookings found.`} />
         )}
       </div>
-    </div>
-  );
-}
-
-function StatusBadge({ status }: { status: string }) {
-  const isConfirmed = status === "Confirmed";
-  return (
-    <div className={`flex items-center gap-1.5 px-4 py-2 rounded-full border text-[10px] font-black uppercase tracking-wider backdrop-blur-md shadow-sm ${
-      isConfirmed ? "bg-emerald-500/90 text-white border-emerald-400" : "bg-amber-400/90 text-slate-900 border-amber-300"
-    }`}>
-      {isConfirmed ? <CheckCircle2 size={12} /> : <Timer size={12} />}
-      {status}
     </div>
   );
 }

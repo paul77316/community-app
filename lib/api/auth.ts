@@ -1,4 +1,5 @@
 import api from "../api";
+import { removeToken } from "../auth/token";
 
 export const login = async (data: {
   email: string;
@@ -12,13 +13,13 @@ export const login = async (data: {
 export const logout = async () => {
   try {
     const res = await api.post("/logout");
-    localStorage.removeItem("token");
+    removeToken();
     localStorage.removeItem("user");
 
     return res.data;
   } catch (err) {
     console.log("Logout error:", err);
-    localStorage.removeItem("token");
+    removeToken();
     localStorage.removeItem("user");
 
     throw err;

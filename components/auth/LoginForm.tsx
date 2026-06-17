@@ -8,6 +8,7 @@ import Button from "../ui/Button";
 import Card from "../ui/Card";
 
 import { login } from "../../lib/api/auth";
+import { setToken } from "@/lib/auth/token";
 import { useAuthGuard } from "@/lib/hooks/useAuthGuard";
 export default function LoginForm() {
   const router = useRouter();
@@ -29,9 +30,7 @@ export default function LoginForm() {
 
       console.log("STEP 2: login response", res);
 
-      localStorage.setItem("token", res.token);
-
-      console.log("STEP 3: token saved");
+      setToken(res.token);
 
       window.location.href = "/user/home";
 

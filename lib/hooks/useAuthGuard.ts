@@ -2,13 +2,14 @@
 
 import { useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
+import { getToken } from "@/lib/auth/token";
 
 export function useAuthGuard() {
   const router = useRouter();
   const pathname = usePathname();
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
+    const token = getToken();
 
     // 🚫 block login page if logged in
     if (token && pathname.startsWith("/login")) {
