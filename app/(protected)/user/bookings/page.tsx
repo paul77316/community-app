@@ -2,7 +2,8 @@
 
 import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { MapPin, Search as SearchIcon, Star, Zap, Inbox } from "lucide-react";
+import { MapPin, Search as SearchIcon, Star, Zap } from "lucide-react";
+import EmptyState from "@/components/ui/EmptyState";
 
 const CATEGORIES = ["All", "Indoor", "Outdoor", "Pro", "Private"];
 
@@ -176,16 +177,10 @@ export default function BookingsPage() {
             ))}
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center py-20 text-slate-400">
-            <Inbox size={48} strokeWidth={1} className="mb-4" />
-            <p className="text-sm font-light">No courts found in this category.</p>
-            <button 
-              onClick={() => {setActiveCategory("All"); setSearchQuery("");}}
-              className="mt-4 text-xs font-bold text-slate-900 underline underline-offset-4"
-            >
-              Clear all filters
-            </button>
-          </div>
+          <EmptyState
+            message="No courts found in this category."
+            onReset={() => { setActiveCategory("All"); setSearchQuery(""); }}
+          />
         )}
       </div>
     </div>

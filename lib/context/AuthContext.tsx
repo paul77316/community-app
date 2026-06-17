@@ -8,7 +8,8 @@ import {
   useCallback,
 } from "react";
 
-import { me } from "../api/auth";
+import { me, logout as apiLogout } from "../api/auth";
+import { getToken, removeToken } from "../auth/token";
 
 /* 1. TYPES */
 type User = {
@@ -38,8 +39,7 @@ export const AuthProvider = ({
   const [loading, setLoading] = useState(true);
 
   const refreshAuth = useCallback(async () => {
-    const token = localStorage.getItem("token");
-    console.log("TOKEN FOUND:", token);
+    const token = getToken();
     if (!token) {
       setUser(null);
       return;
@@ -49,7 +49,7 @@ export const AuthProvider = ({
       const data = await me();
       setUser(data);
     } catch {
-      localStorage.removeItem("token");
+      removeToken();
       setUser(null);
     }
   }, []);
@@ -65,8 +65,13 @@ export const AuthProvider = ({
 
     init();
   }, [refreshAuth]);
-  const logout = () => {
-    localStorage.removeItem("token");
+  const logout = async () => {
+    try {
+      await apiLogout();
+    } catch {
+      // API logout may fail — force local cleanup regardless
+    }
+    removeToken();
     setUser(null);
     window.location.href = "/login";
   };

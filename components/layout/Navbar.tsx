@@ -2,30 +2,16 @@
 
 import { useState } from "react";
 import { Search, Bell, User, Settings, LogOut, CheckCircle } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { logout } from "../../lib/api/auth";
-import { removeToken } from "../../lib/auth/token";
+import { useAuth } from "@/lib/context/AuthContext";
 
 export default function Navbar() {
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
-  const router = useRouter();
+  const { logout } = useAuth();
 
   const handleLogout = async () => {
-        try {
-          await logout(); // call Laravel (optional)
-        } catch (err) {
-          console.log("Logout API failed, forcing logout");
-        }
-
-        // always clear token locally
-        removeToken();
-
-        // close dropdown
-        setShowProfile(false);
-
-        // redirect to login
-        router.push("/login");
+    setShowProfile(false);
+    await logout();
   };
   
   return (
