@@ -1,13 +1,14 @@
 "use client";
 
 import Sidebar from "@/components/layout/Sidebar";
-import Navbar from "@/components/layout/Navbar";
+import { useAuthGuard } from "@/lib/hooks/useAuthGuard";
 
 export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  useAuthGuard();
 
   return (
     <div className="flex min-h-screen">
